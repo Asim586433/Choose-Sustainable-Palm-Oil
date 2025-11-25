@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Sustainable Palm Oil</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=Ubuntu:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #388E3C;
+            --secondary: #FFC107;
+            --accent: #2196F3;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --text: #424242;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Ubuntu', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #FFB300;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'IBM Plex Sans Condensed', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 1rem auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Facts Section */
+        .facts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .fact-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Labels Section */
+        .labels-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .label-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .label-card:hover {
+            transform: scale(1.05);
+        }
+
+        .label-icon {
+            width: 100px;
+            height: 100px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #CCCCCC;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                padding: 0.75rem 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Sustainable<span>Palm</span></div>
+            <div class="mobile-menu">☰</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-target="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-target="about">About RSPO</a></li>
+                <li><a href="#" class="nav-link" data-target="facts">Getting the Facts</a></li>
+                <li><a href="#" class="nav-link" data-target="labels">What To Look For</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section class="page-section active" id="home">
+        <div class="hero">
+            <div class="container">
+                <h1>Make a Difference with Sustainable Palm Oil</h1>
+                <p>Discover how choosing sustainable palm oil protects forests, wildlife, and communities while meeting global demand.</p>
+                <a href="#" class="btn" id="choose-sustainable">Choose Sustainable</a>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Sustainable Palm Oil Matters</h2>
+            </div>
+            
+            <div class="facts-container">
+                <div class="fact-card">
+                    <div class="fact-icon">🌴</div>
+                    <h3>Protects Forests</h3>
+                    <p>Sustainable practices prevent deforestation and preserve biodiversity in tropical regions.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🐵</div>
+                    <h3>Saves Wildlife</h3>
+                    <p>Certified sustainable palm oil production helps protect endangered species like orangutans.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Supports Communities</h3>
+                    <p>Fair labor practices and community development are key principles of sustainable production.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About RSPO Page -->
+    <section class="page-section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About RSPO</h2>
+                <p>Understanding the Roundtable on Sustainable Palm Oil</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>What is RSPO?</h3>
+                    <p>The Roundtable on Sustainable Palm Oil (RSPO) is a global, multi-stakeholder initiative on sustainable palm oil. Members of RSPO, and participants in its activities, come from many different backgrounds, including plantation companies, processors and traders, consumer goods manufacturers, retailers, banks and investors, environmental or nature conservation NGOs and social or developmental NGOs.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>To transform markets to make sustainable palm oil the norm. We work to bring together stakeholders from across the palm oil supply chain to develop and implement global standards for sustainable palm oil.</p>
+                    
+                    <h3>Key Principles</h3>
+                    <ul>
+                        <li>Commitment to transparency</li>
+                        <li>Environmental responsibility and conservation of natural resources and biodiversity</li>
+                        <li>Responsible consideration of employees, and of individuals and communities affected by growers and mills</li>
+                        <li>Responsible development of new plantings</li>
+                        <li>Commitment to continuous improvement in key areas of activity</li>
+                    </ul>
+                </div>
+                
+                <div class="about-image">
+                    <!-- Placeholder for infographic -->
+                    <div style="background-color: #E8F5E9; height: 400px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: bold;">
+                        RSPO Certification Process Infographic
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Getting the Facts Page -->
+    <section class="page-section" id="facts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Getting the Facts</h2>
+                <p>Understanding the impact and benefits of sustainable palm oil</p>
+            </div>
+            
+            <div class="facts-container">
+                <div class="fact-card">
+                    <div class="fact-icon">📈</div>
+                    <h3>Global Production</h3>
+                    <p>Palm oil accounts for 35% of the world's vegetable oil market on just 10% of the land.</p>
+                    <div style="background-color: #E3F2FD; height: 150px; margin-top: 1rem; display: flex; align-items: center; justify-content: center;">
+                        Production Chart
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🌍</div>
+                    <h3>Environmental Impact</h3>
+                    <p>Sustainable palm oil reduces deforestation by up to 35% compared to conventional methods.</p>
+                    <div style="background-color: #E8F5E9; height: 150px; margin-top: 1rem; display: flex; align-items: center; justify-content: center;">
+                        Impact Visualization
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🔄</div>
+                    <h3>Certification Growth</h3>
+                    <p>RSPO certified sustainable palm oil now represents 19% of global palm oil production.</p>
+                    <div style="background-color: #FFF3E0; height: 150px; margin-top: 1rem; display: flex; align-items: center; justify-content: center;">
+                        Growth Chart
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="btn btn-secondary">Download Full Report</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What To Look For Page -->
+    <section class="page-section" id="labels">
+        <div class="container">
+            <div class="section-title">
+                <h2>What To Look For</h2>
+                <p>Identifying RSPO certification labels when shopping</p>
+            </div>
+            
+            <div class="labels-container">
+                <div class="label-card">
+                    <div class="label-icon">RSPO</div>
+                    <h3>Identity Preserved</h3>
+                    <p>Sustainable palm oil from a single identifiable certified source.</p>
+                    <div style="background-color: #E8F5E9; height: 100px; margin-top: 1rem; display: flex; align-items: center; justify-content: center;">
+                        Identity Preserved Label
+                    </div>
+                </div>
+                
+                <div class="label-card">
+                    <div class="label-icon">RSPO</div>
+                    <h3>Segregated</h3>
+                    <p>Certified sustainable palm oil from multiple sources kept separate from conventional palm oil.</p>
+                    <div style="background-color: #E3F2FD; height: 100px; margin-top: 1rem; display: flex; align-items: center; justify-content: center;">
+                        Segregated Label
+                    </div>
+                </div>
+                
+                <div class="label-card">
+                    <div class="label-icon">RSPO</div>
+                    <h3>Mass Balance</h3>
+                    <p>Mixing certified and non-certified palm oil while tracking volumes.</p>
+                    <div style="background-color: #FFF3E0; height: 100px; margin-top: 1rem; display: flex; align-items: center; justify-content: center;">
+                        Mass Balance Label
+                    </div>
+                </div>
+                
+                <div class="label-card">
+                    <div class="label-icon">RSPO</div>
+                    <h3>Book & Claim</h3>
+                    <p>Manufacturers buy certificates equivalent to their palm oil usage.</p>
+                    <div style="background-color: #F3E5F5; height: 100px; margin-top: 1rem; display: flex; align-items: center; justify-content: center;">
+                        Book & Claim Label
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="btn">Find Certified Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sustainable Palm Oil</h3>
+                    <p>Making sustainable palm oil the norm through education, certification, and consumer awareness.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-target="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-target="about">About RSPO</a></li>
+                        <li><a href="#" class="nav-link" data-target="facts">Getting the Facts</a></li>
+                        <li><a href="#" class="nav-link" data-target="labels">What To Look For</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Certification Process</a></li>
+                        <li><a href="#">Sustainable Brands</a></li>
+                        <li><a href="#">Research & Reports</a></li>
+                        <li><a href="#">Get Involved</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li>Email: info@sustainablepalm.org</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                        <li>
+                            <a href="#">Facebook</a> | 
+                            <a href="#">Twitter</a> | 
+                            <a href="#">Instagram</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Sustainable Palm Oil Initiative. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageSections = document.querySelectorAll('.page-section');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navLinksContainer = document.querySelector('.nav-links');
+            
+            // Navigation click handler
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    pageSections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const targetId = this.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        navLinksContainer.classList.remove('active');
+                    }
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenu.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+            });
+            
+            // CTA button functionality
+            document.getElementById('choose-sustainable').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                navLinks.forEach(l => l.classList.remove('active'));
+                pageSections.forEach(s => s.classList.remove('active'));
+                
+                // Activate labels section
+                document.querySelector('.nav-link[data-target="labels"]').classList.add('active');
+                document.getElementById('labels').classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+    </script>
+</body>
+</html>
